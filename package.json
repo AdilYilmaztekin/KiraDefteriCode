@@ -1,0 +1,22 @@
+{
+  "name": "kiradefter",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @kiradefter/web",
+    "dev:landing": "npm run dev --workspace @kiradefter/landing",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace @kiradefter/shared",
+    "build": "npm run build --workspace @kiradefter/web && npm run build --workspace @kiradefter/landing"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

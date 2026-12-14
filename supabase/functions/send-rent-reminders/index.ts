@@ -1,0 +1,4 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+// Günlük cron ile çağrılır. Secret anahtarlar yalnızca Function ortamındadır.
+const supabase=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+Deno.serve(async()=>{const today=new Date().toISOString().slice(0,10);const {data}=await supabase.from("rent_periods").select("id,owner_id,due_date,expected_amount").eq("due_date",today);for(const period of data||[])await supabase.from("notifications").upsert({owner_id:period.owner_id,rent_period_id:period.id,dedupe_key:`due:${period.id}:${today}`,title:"Kira ödeme günü",body:"Bugün bir kira ödemesi bekleniyor."},{onConflict:"owner_id,dedupe_key",ignoreDuplicates:true});return new Response(JSON.stringify({processed:data?.length||0}),{headers:{"content-type":"application/json"}})});
